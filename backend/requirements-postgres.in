@@ -1,0 +1,3 @@
+# Postgres driver for production / docker-compose only. Not part of the dev/test requirements
+# (tests use SQLite). Installed by the Dockerfile alongside requirements.txt.
+psycopg[binary]

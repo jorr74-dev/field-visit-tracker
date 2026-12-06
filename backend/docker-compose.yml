@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ecvt
+      POSTGRES_USER: ecvt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecvt -d ecvt"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ECVT_DATABASE_URL: postgresql+psycopg://ecvt:${POSTGRES_PASSWORD}@db:5432/ecvt
+      ECVT_SECRET_KEY: ${ECVT_SECRET_KEY:?set ECVT_SECRET_KEY in .env}
+      ECVT_ORDERS_SOURCE: ${ECVT_ORDERS_SOURCE:-null}
+      ECVT_COOKIE_SECURE: ${ECVT_COOKIE_SECURE:-1}
+      ECVT_SESSION_HOURS: ${ECVT_SESSION_HOURS:-12}
+      ECVT_ENV: ${ECVT_ENV:-production}
+      # 1 = trust the reverse proxy's X-Forwarded-For for login throttling. Safe only because the port below
+      # is bound to loopback, so nothing but the local proxy can reach the app. Set 0 if you expose it directly.
+      ECVT_TRUST_PROXY: ${ECVT_TRUST_PROXY:-1}
+    ports:
+      - "127.0.0.1:8000:8000"   # put a TLS reverse proxy in front; do not expose plain HTTP publicly
+    restart: unless-stopped
+
+volumes:
+  pgdata:

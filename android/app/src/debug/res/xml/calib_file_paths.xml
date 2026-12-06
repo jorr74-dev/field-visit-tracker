@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug only: calibration files in the app's external files directory, or the internal
+     filesDir fallback used when external storage is unavailable (F11). -->
+<paths>
+    <external-files-path name="calibration" path="calibration/" />
+    <files-path name="calibration_internal" path="calibration/" />
+</paths>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Field Visit Tracker · Manager</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <button type="button" id="skip" class="skip">Skip to content</button>
+  <header class="topbar" id="topbar" hidden>
+    <div class="brand">Field Visit Tracker</div>
+    <nav class="mainnav" aria-label="Main">
+      <a href="#/today" data-nav="today">Today</a>
+      <a href="#/scorecard" data-nav="scorecard">Scorecard</a>
+      <a href="#/flags" data-nav="flags">Flags</a>
+      <a href="#/sites" data-nav="sites">Sites</a>
+      <a href="#/devices" data-nav="devices">Devices</a>
+      <a href="#/settings" data-nav="settings">Settings</a>
+    </nav>
+    <div class="who"><span id="who"></span> <button type="button" class="btn small" id="logout">Log out</button></div>
+  </header>
+  <div id="banner" class="banner" role="alert" hidden></div>
+  <main id="main" tabindex="-1"></main>
+  <noscript><p class="empty">This dashboard needs JavaScript enabled.</p></noscript>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

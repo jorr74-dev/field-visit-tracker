@@ -1,0 +1,7 @@
+# Runtime. Full floor-compliant lock: requirements.lock.txt (resolved with --exclude-newer 2026-11-18)
+fastapi==0.163.2
+uvicorn==0.54.0
+sqlalchemy==2.1.9
+python-multipart==0.0.34
+itsdangerous==2.2.0
+shapely==2.2.0

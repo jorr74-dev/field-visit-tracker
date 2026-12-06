@@ -1,0 +1,86 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API (synthetic test fixture in out:json + out geom format)",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-01T00:00:00Z",
+    "copyright": "Synthetic geometry for tests; shaped like OpenStreetMap data (ODbL)."
+  },
+  "elements": [
+    {
+      "type": "way",
+      "id": 1001,
+      "bounds": {"minlat": 33.5811201, "minlon": -111.8792818, "maxlat": 33.5812999, "maxlon": -111.8784182},
+      "nodes": [100101, 100102, 100103, 100104, 100101],
+      "geometry": [
+        {"lat": 33.5811201, "lon": -111.8792818},
+        {"lat": 33.5811201, "lon": -111.8784182},
+        {"lat": 33.5812999, "lon": -111.8784182},
+        {"lat": 33.5812999, "lon": -111.8792818},
+        {"lat": 33.5811201, "lon": -111.8792818}
+      ],
+      "tags": {"building": "retail", "name": "Example Plaza"}
+    },
+    {
+      "type": "way",
+      "id": 1002,
+      "bounds": {"minlat": 33.5808053, "minlon": -111.8785262, "maxlat": 33.5809402, "maxlon": -111.8783642},
+      "nodes": [100201, 100202, 100203, 100204, 100201],
+      "geometry": [
+        {"lat": 33.5808053, "lon": -111.8785262},
+        {"lat": 33.5808053, "lon": -111.8783642},
+        {"lat": 33.5809402, "lon": -111.8783642},
+        {"lat": 33.5809402, "lon": -111.8785262},
+        {"lat": 33.5808053, "lon": -111.8785262}
+      ],
+      "tags": {"building": "yes"}
+    },
+    {
+      "type": "way",
+      "id": 1003,
+      "bounds": {"minlat": 33.5830086, "minlon": -111.8804692, "maxlat": 33.5852569, "maxlon": -111.8772308},
+      "nodes": [100301, 100302, 100303, 100304, 100301],
+      "geometry": [
+        {"lat": 33.5830086, "lon": -111.8804692},
+        {"lat": 33.5830086, "lon": -111.8772308},
+        {"lat": 33.5852569, "lon": -111.8772308},
+        {"lat": 33.5852569, "lon": -111.8804692},
+        {"lat": 33.5830086, "lon": -111.8804692}
+      ],
+      "tags": {"building": "retail", "name": "Big Mall"}
+    },
+    {
+      "type": "way",
+      "id": 1004,
+      "bounds": {"minlat": 33.5811650, "minlon": -111.8789040, "maxlat": 33.5812550, "maxlon": -111.8787960},
+      "nodes": [100401, 100402, 100403, 100404, 100401],
+      "geometry": [
+        {"lat": 33.5811650, "lon": -111.8789040},
+        {"lat": 33.5811650, "lon": -111.8787960},
+        {"lat": 33.5812550, "lon": -111.8787960},
+        {"lat": 33.5812550, "lon": -111.8789040},
+        {"lat": 33.5811650, "lon": -111.8789040}
+      ],
+      "tags": {"building": "roof", "note": "canopy; must be ignored"}
+    },
+    {
+      "type": "relation",
+      "id": 2001,
+      "bounds": {"minlat": 33.5803107, "minlon": -111.8799295, "maxlat": 33.5804905, "maxlon": -111.8797136},
+      "members": [
+        {
+          "type": "way",
+          "ref": 200101,
+          "role": "outer",
+          "geometry": [
+            {"lat": 33.5803107, "lon": -111.8799295},
+            {"lat": 33.5803107, "lon": -111.8797136},
+            {"lat": 33.5804905, "lon": -111.8797136},
+            {"lat": 33.5804905, "lon": -111.8799295},
+            {"lat": 33.5803107, "lon": -111.8799295}
+          ]
+        }
+      ],
+      "tags": {"type": "multipolygon", "building": "office"}
+    }
+  ]
+}
